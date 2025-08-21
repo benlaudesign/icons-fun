@@ -1,0 +1,200 @@
+/* layout */
+body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+  
+  .icon-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  /* button reset */
+  .icon-btn {
+    border: none;
+    background: transparent;
+    padding: 12px;
+    cursor: pointer;
+    line-height: 0;
+    border-radius: 12px;
+    transition: background-color 0.4s ease;
+
+  }
+  
+  .icon-btn:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 4px;
+  }
+  
+  /* shared icon styles */
+  .icon {
+    width: 56px;
+    height: 56px;
+    color: #2b2b2b; /* <-- this now controls the fill */
+    transform-origin: center;
+   
+  }
+
+  .icon .icon-plus {
+    width: 48px;
+    height: 48px;
+  }
+
+
+  
+  .icon-btn:hover .icon-heart {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.8);  
+}
+
+.icon-btn:hover .icon-star {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.8);  
+}
+
+
+  .icon-btn:hover .icon-plus {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.8);
+  }
+
+  .icon-btn:not(:hover) .icon-plus {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(1);
+  }
+
+  /* Chat Bubble Button Styles */
+  .icon-btn:hover .icon-chat-bubble {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.9);
+  }
+
+  .icon-btn:not(:hover) .icon-chat-bubble {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(1);
+  }
+
+
+/* Make SVG transforms work per-circle */
+.chat-bubble-btn .chat-bubble-1,
+.chat-bubble-btn .chat-bubble-2,
+.chat-bubble-btn .chat-bubble-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+  fill: white;
+}
+
+/* Optional: ensure clean replay before JS re-triggers */
+.chat-bubble-btn .chat-bubble-2,
+.chat-bubble-btn .chat-bubble-3 {
+  animation: none;
+}
+
+.chat-bubble-btn:active .chat-bubble-1,
+.chat-bubble-btn.is-checked .chat-bubble-1 {
+  animation: bubble-bounce 0.6s ease-in-out;
+  animation-delay: 0s;
+}
+
+  .chat-bubble-btn:active .chat-bubble-2,
+  .chat-bubble-btn.is-checked .chat-bubble-2 {
+    animation: bubble-bounce 0.6s ease-in-out;
+    animation-delay: 0.2s;
+  }
+
+  .chat-bubble-btn:active .chat-bubble-3,
+  .chat-bubble-btn.is-checked .chat-bubble-3 {
+    animation: bubble-bounce 0.6s ease-in-out;
+    animation-delay: 0.4s;
+  }
+
+  @keyframes bubble-bounce {
+    0%   { transform: scale(1);    opacity: 1;   }
+    20%  { transform: scale(1.4);  opacity: 0.85;}
+    45%  { transform: scale(0.85); opacity: 1;   }
+    70%  { transform: scale(1.15); opacity: 0.95;}
+    100% { transform: scale(1);    opacity: 1;   }
+  }
+
+
+
+    .icon-btn:not(:hover) .icon-heart {
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: scale(1);  
+    }
+
+  .icon-btn:active .icon-heart {
+    animation: heart-pulse 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  @keyframes heart-pulse {
+    0% { transform: scale(1); }
+    20% { transform: scale(0.85); }
+    40% { transform: scale(1.15); }
+    60% { transform: scale(0.95); }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes star-spin {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(0.9) rotate(180deg); }
+    100% { transform: scale(1) rotate(-180deg); }
+  }
+
+  .icon-btn:active .icon-star {
+    animation: star-spin 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Plus button click animation - rotate to X */
+  .plus-btn.is-checked .icon-plus {
+    animation: plus-to-x 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes plus-to-x {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1) rotate(45deg); }
+  }
+
+  @keyframes plus-to-plus {
+    0% { transform: scale(1) rotate(45deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .icon-btn:hover {
+    background-color:#eaeaea;
+  }
+
+  .icon-btn.pressed {
+    background-color:#989898;
+  }
+
+
+  .check-bar-long,
+  .check-bar-short {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
+  }
+  
+  /* Checked state → morph + into ✓ */
+  .user-check-btn.is-checked .check-bar-long {
+    transform: rotate(-55.1656deg) scaleX(1.16) translateX(4.4px) translateY(-6.2px);
+  }
+  
+  .user-check-btn.is-checked .check-bar-short {
+    transform: rotate(-133.749deg) scaleY(0.58) translateX(-0.4px) translateY(-8.3px);
+  }
+
+
+  /* respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .icon {
+      transition: none;
+      transform: none !important;
+    }
+  }
+  
